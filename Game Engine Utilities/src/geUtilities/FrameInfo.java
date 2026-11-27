@@ -92,7 +92,7 @@ public class FrameInfo {
 		tFrameInfo += "Visible: " + visible + "\n";
 		tFrameInfo += "State: " + state + "\n";
 		tFrameInfo += "Hex Scale: " + hexScale + "\n";
-		
+
 		return tFrameInfo;
 	}
 
@@ -135,7 +135,7 @@ public class FrameInfo {
 	public int getState () {
 		return state;
 	}
-	
+
 	public String getName () {
 		return name;
 	}

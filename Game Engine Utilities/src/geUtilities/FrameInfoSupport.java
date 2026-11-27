@@ -23,7 +23,7 @@ public class FrameInfoSupport implements ActionListener {
 	 *
 	 */
 
-	public FrameInfoSupport (String aFrameName, GameEngineManager aGameEngineManager, 
+	public FrameInfoSupport (String aFrameName, GameEngineManager aGameEngineManager,
 							ArrayList<XMLFrame> aConfigFrames) {
 		configFrames = aConfigFrames;
 		gameEngineManager = aGameEngineManager;
@@ -38,7 +38,7 @@ public class FrameInfoSupport implements ActionListener {
 	public JPanel getFrameInfoPanel () {
 		return frameInfoPanel;
 	}
-	
+
 	public void fillFrames () {
 		boolean tAddVerticalGlue = false;
 		JPanel tOneFrameJPanel;
@@ -65,7 +65,7 @@ public class FrameInfoSupport implements ActionListener {
 	private JPanel buildHeaderPanel () {
 		JPanel tOneFrameJPanel = null;
 		JLabel tLabel;
-		
+
 		tOneFrameJPanel = new JPanel ();
 		tOneFrameJPanel.setLayout (new BoxLayout (tOneFrameJPanel, BoxLayout.X_AXIS));
 		tOneFrameJPanel.add (Box.createHorizontalStrut (10));
@@ -81,7 +81,7 @@ public class FrameInfoSupport implements ActionListener {
 
 		return tOneFrameJPanel;
 	}
-	
+
 	public JPanel buildOneFrameJPanel (XMLFrame aXMLFrame) {
 		FrameInfo tFrameInfo;
 		KButton tResetButton;
@@ -119,7 +119,7 @@ public class FrameInfoSupport implements ActionListener {
 
 	public void addOneLabel (String aValue, JPanel aOneFrameJPanel) {
 		JLabel tLabel;
-		
+
 		tLabel = new JLabel (aValue);
 		aOneFrameJPanel.add (tLabel);
 		aOneFrameJPanel.add (Box.createHorizontalStrut (10));

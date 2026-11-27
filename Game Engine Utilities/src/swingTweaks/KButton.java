@@ -14,20 +14,20 @@ public class KButton extends JButton implements ActionListener {
 	long previousTime;
 	int eventCount;
 	int fullCount;
-	
+
 	public KButton () {
 		super ();
 	}
-	
+
 	public KButton (String aText) {
 		super (aText);
 	}
-	
+
 	@Override
 	public void addActionListener (ActionListener aActionListener) {
 		long tTime;
 		long tDelay;
-		
+
 		tDelay = 500;
 		tTime = System.currentTimeMillis ();
 		super.addActionListener (this);
@@ -36,7 +36,7 @@ public class KButton extends JButton implements ActionListener {
 		setEventDelay (tDelay);
 		setEventCount (0);
 	}
-	
+
 	public void setEventDelay (long aEventDelay) {
 		eventDelay = aEventDelay;
 	}
@@ -44,24 +44,24 @@ public class KButton extends JButton implements ActionListener {
 	private void setPreviousTime (long aPreviousTime) {
 		previousTime = aPreviousTime;
 	}
-	
+
 	private void setActionListener (ActionListener aUserActionListener) {
 		userActionListener = aUserActionListener;
 	}
-	
+
 	public void setEventCount (int aEventCount) {
 		eventCount = aEventCount;
 		fullCount = aEventCount;
 	}
-	
+
 	public int getFullCount () {
 		return fullCount;
 	}
-	
+
 	public int getEventCount () {
 		return eventCount;
 	}
-	
+
 	@Override
 	public void removeActionListener (ActionListener aActionListener) {
 		if (aActionListener == userActionListener) {
@@ -72,7 +72,7 @@ public class KButton extends JButton implements ActionListener {
 	@Override
 	public void actionPerformed (ActionEvent aActionEvent) {
 		long tTime;
-		
+
 		if (userActionListener != null) {
 			tTime = System.currentTimeMillis ();
 			fullCount++;
@@ -82,6 +82,6 @@ public class KButton extends JButton implements ActionListener {
 				setPreviousTime (tTime);
 			}
 		}
-		
+
 	}
 }

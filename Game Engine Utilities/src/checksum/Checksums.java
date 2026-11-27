@@ -13,39 +13,39 @@ public class Checksums {
 	List<Checksum> checksums;
 
 	public Checksums () {
-		checksums = new LinkedList<Checksum> ();
+		checksums = new LinkedList<> ();
 	}
 
 	public void add (Checksum aChecksum) {
 		checksums.add (aChecksum);
 	}
-	
+
 	public Checksum get (int aIndex) {
 		Checksum tChecksum;
-		
+
 		if ((aIndex < 0) || (aIndex >= checksums.size ())) {
 			tChecksum = Checksum.NO_CHECKSUM;
 		} else {
 			tChecksum = checksums.get (aIndex);
 		}
-		
+
 		return tChecksum;
 	}
-	
+
 	public Checksum getLast () {
 		Checksum tLastChecksum;
-		
+
 		tLastChecksum = get (checksums.size () - 1);
-		
+
 		return tLastChecksum;
 	}
-	
+
 	public int findIndexFor (int aActionIndex) {
 		int tIndex;
 		int tCount;
 		int tFoundIndex;
 		Checksum tChecksum;
-		
+
 		tFoundIndex = NOT_FOUND;
 		if (!checksums.isEmpty ()) {
 			tCount = size ();
@@ -55,39 +55,39 @@ public class Checksums {
 					tFoundIndex = tIndex;
 				}
 			}
-			
+
 		}
-		
+
 		return tFoundIndex;
 	}
-	
+
 	public void removeActionIndex (int aActionIndex) {
 		int tIndex;
-		
+
 		tIndex = findIndexFor (aActionIndex);
 		if (tIndex != NOT_FOUND) {
 			remove (tIndex);
 		}
 	}
-	
+
 	public void remove (int aIndex) {
 		checksums.remove (aIndex);
 	}
-	
+
 	public int size () {
 		return checksums.size ();
 	}
-	
+
 	public String getDetailAllChecksums () {
 		String tAllDetails;
-		
+
 		tAllDetails = GUI.EMPTY_STRING;
 		if (!checksums.isEmpty ()) {
 			for (Checksum tChecksum : checksums) {
 				tAllDetails += tChecksum.getAllDetails ();
 			}
 		}
-		
+
 		return tAllDetails;
 	}
 }

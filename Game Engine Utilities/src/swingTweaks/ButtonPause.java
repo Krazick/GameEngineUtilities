@@ -16,13 +16,13 @@ public class ButtonPause {
         aFrame.toFront ();
         preparePause (aFrame, aActionInfo);
 	}
-	
+
     public void preparePause (XMLFrame aFrame, String aActionInfo) {
     	JLabel tJLabel1;
     	JLabel tJLabel2;
         JDialog tJDialog;
         KButton tCloseButton;
-        
+
 //        tJDialog = new JDialog (aFrame, "PAUSE", true);
         tJDialog = new JDialog ();
         tJDialog.setSize (400, 400);

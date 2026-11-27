@@ -80,12 +80,10 @@ class ChecksumCalcTests {
 		tMessage = GUI.EMPTY_STRING;
 		tChecksum = checksumCalc.MD5 (tMessage);
 		assertEquals ("d41d8cd98f00b204e9800998ecf8427e", tChecksum);
-//		assertEquals ("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", tChecksum);
 
 		tMessage = "This is a test of the Checksum Routine";
 		tChecksum = checksumCalc.MD5 (tMessage);
 		assertEquals ("bcd6504ea437f52b01416a81df4e5968", tChecksum);
-//		assertEquals ("da5c02102f9b0e5f76a066bcecd28e2ddd3e27bdfc36e99a28adf0aba4eaaf22", tChecksum);
 
 		String tPrivateCompany1TestXML = "<Private id=\"802\" name=\"TEST-Champlain &amp; St. Lawrence\" "
 				+ "    abbrev=\"TEST-C&amp;SL\" cost=\"40\" \n"

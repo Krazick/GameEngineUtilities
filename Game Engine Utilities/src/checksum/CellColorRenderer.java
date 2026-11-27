@@ -14,21 +14,21 @@ public class CellColorRenderer extends JLabel implements TableCellRenderer {
     public static final DefaultTableCellRenderer DEFAULT_RENDERER = new DefaultTableCellRenderer ();
 	boolean isBordered;
 	int firstChecksumColumn;
-	
+
 	public CellColorRenderer (int aFirstChecksumColumn) {
 		this (false, aFirstChecksumColumn);
 	}
-	
+
 	public CellColorRenderer (boolean aIsBordered, int aFirstChecksumColumn) {
         isBordered = aIsBordered;
         setOpaque (true); //MUST do this for background to show up.
         setFirstChecksumColumn (aFirstChecksumColumn);
     }
- 
+
 	public void setFirstChecksumColumn (int aFirstChecksumColumn) {
 		firstChecksumColumn = aFirstChecksumColumn;
 	}
-	
+
     @Override
     public Component getTableCellRendererComponent (JTable aTable, Object aValue,
             			boolean aIsSelected, boolean aHasFocus, int aRow, int aColumn) {
@@ -40,11 +40,11 @@ public class CellColorRenderer extends JLabel implements TableCellRenderer {
 		Component tCellRenderer;
 		TableModel tTableModel;
 		boolean tIdenticalChecksums;
-		
+
        	tIdenticalChecksums = true;
        	tFirstChecksumValue = null;
 		tFirstChecksumIndex = firstChecksumColumn;
-		tCellRenderer = DEFAULT_RENDERER.getTableCellRendererComponent (aTable, aValue, aIsSelected, 
+		tCellRenderer = DEFAULT_RENDERER.getTableCellRendererComponent (aTable, aValue, aIsSelected,
 								aHasFocus, aRow, aColumn);
   		if (aColumn >= tFirstChecksumIndex) {
     		tTableModel = aTable.getModel ();
@@ -69,7 +69,7 @@ public class CellColorRenderer extends JLabel implements TableCellRenderer {
  			tCellRenderer.setBackground (Color.YELLOW);
   		}
    		tCellRenderer.setForeground (Color.BLUE);
-	 
+
         return tCellRenderer;
     }
 }

@@ -16,7 +16,7 @@ public class Map extends JLabel implements Cloneable, LoadableXMLI {
 	protected Cell cells [] [];
 
 	public Map () {
-		
+
 	}
 
 	@Override
@@ -26,75 +26,75 @@ public class Map extends JLabel implements Cloneable, LoadableXMLI {
 
 	@Override
 	public void loadXML (XMLDocument aXMLDocument) throws IOException {
-		
+
 	}
 
 	public void buildMapArray (int aCols, int aRows) {
 		cells = new Cell [aRows] [aCols];
 	}
-	
+
 	public void setCell (int aRow, int aCol, Cell aCell) {
 		cells [aRow] [aCol] = aCell;
 	}
 
 	@Override
 	public void paintComponent (Graphics aGraphics) {
-		
+
 	}
 
 	public int getColCount (int aRowIndex) {
 		int tColCount;
-		
+
 		if (cells == Cell.NO_CELLS) {
 			tColCount = 0;
 		} else {
 			tColCount = cells [aRowIndex].length;
 		}
-		
+
 		return tColCount;
 	}
 
 	public int getRowCount () {
 		int tRowCount;
-		
+
 		if (cells == Cell.NO_CELLS) {
 			tRowCount = 0;
 		} else {
 			tRowCount = cells.length;
 		}
-	
+
 		return tRowCount;
 	}
 
 	public boolean inColRange (int aRow, int aCol) {
 		boolean tInColRange;
-		
+
 		tInColRange = false;
 		if (inRowRange (aRow)) {
 			tInColRange = ((aCol >= 0) && (aCol < getColCount (aRow)));
 		}
-		
+
 		return tInColRange;
 	}
 
 	public boolean inRowRange (int aRow) {
 		boolean tInRowRange;
-		
+
 		tInRowRange = ((aRow >= 0) && (aRow < getRowCount ()));
-		
+
 		return tInRowRange;
 	}
 
 	public boolean inRowColRanges (int aRow, int aCol) {
 		boolean tInRowColRanges;
-	
+
 		tInRowColRanges = false;
 		if (inRowRange (aRow)) {
 			if (inColRange (aRow, aCol)) {
 				tInRowColRanges = true;
 			}
 		}
-	
+
 		return tInRowColRanges;
 	}
 
@@ -108,7 +108,7 @@ public class Map extends JLabel implements Cloneable, LoadableXMLI {
 		int tMaxColCount;
 		int tColCount;
 		int tRowCount;
-	
+
 		tMaxColCount = getColCount (0);
 		if (tMaxColCount > 0) {
 			tRowCount = getRowCount ();
@@ -119,7 +119,7 @@ public class Map extends JLabel implements Cloneable, LoadableXMLI {
 				}
 			}
 		}
-	
+
 		return tMaxColCount;
 	}
 
@@ -133,7 +133,7 @@ public class Map extends JLabel implements Cloneable, LoadableXMLI {
 		int tMaxX;
 		int tMaxX1;
 		int tMaxX2;
-	
+
 		if (cells == Cell.NO_CELLS) {
 			tMaxX = 0;
 		} else {
@@ -155,7 +155,7 @@ public class Map extends JLabel implements Cloneable, LoadableXMLI {
 				}
 			}
 		}
-	
+
 		return (tMaxX + 3);
 	}
 
@@ -163,7 +163,7 @@ public class Map extends JLabel implements Cloneable, LoadableXMLI {
 		int tMaxY;
 		int tMaxRow;
 		int tMaxCol;
-	
+
 		if (cells == Cell.NO_CELLS) {
 			tMaxY = 0;
 		} else {
@@ -183,7 +183,7 @@ public class Map extends JLabel implements Cloneable, LoadableXMLI {
 				}
 			}
 		}
-	
+
 		return (tMaxY + 3);
 	}
 

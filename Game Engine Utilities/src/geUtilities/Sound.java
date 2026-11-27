@@ -70,8 +70,9 @@ public class Sound {
 	public void setVolume (float volume, Clip aClip) {
 		FloatControl tGainControl;
 
-		if ((volume < 0f) || (volume > 1f))
+		if ((volume < 0f) || (volume > 1f)) {
 			throw new IllegalArgumentException ("Volume not valid: " + volume);
+		}
 
 		tGainControl = (FloatControl) aClip.getControl (FloatControl.Type.MASTER_GAIN);
 		tGainControl.setValue (20f * (float) Math.log10 (volume));

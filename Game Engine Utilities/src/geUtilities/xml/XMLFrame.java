@@ -13,10 +13,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JSlider;
 import javax.swing.event.ChangeListener;
 
-import swingTweaks.KButton;
 import geUtilities.FrameInfo;
 import geUtilities.GUI;
 import geUtilities.GameFrameConfig;
+import swingTweaks.KButton;
 
 public class XMLFrame extends JFrame {
 	public static final XMLFrame NO_XML_FRAME = null;
@@ -95,21 +95,21 @@ public class XMLFrame extends JFrame {
 
 	/**
 	 * 	The buildScrollPane method takes an JComponent and calls the two arg buildScrollPane method
-	 * 
+	 *
 	 * @param aImage a JComponent that will be added to the ScrollPane
-	 * 
+	 *
 	 */
 	public void buildScrollPane (JComponent aImage) {
 		buildScrollPane (aImage, GUI.NULL_STRING);
 	}
 
-	/** 
+	/**
 	 * The buildScrollPane method to add the JComponent to the ScrollPanel
 	 * It will then add the ScrollPanel with the BorderLayout
-	 * 
+	 *
 	 * @param aImage a JComponent that will be added to the ScrollPane
 	 * @param aBorderLayout If not NULL, will specify what Border Layout should be
-	 * 
+	 *
 	 */
 	public void buildScrollPane (JComponent aImage, String aBorderLayout) {
 		scrollPane = new JScrollPane ();
@@ -361,7 +361,7 @@ public class XMLFrame extends JFrame {
 	public boolean isMinimized () {
 		boolean tIsMinimized;
 
-		if (getExtendedState () == JFrame.ICONIFIED) {
+		if (getExtendedState () == Frame.ICONIFIED) {
 			tIsMinimized = true;
 		} else {
 			tIsMinimized = false;
@@ -371,7 +371,7 @@ public class XMLFrame extends JFrame {
 	}
 
 	public void setFrameNormal () {
-		setState (JFrame.NORMAL);
+		setState (Frame.NORMAL);
 	}
 
 	public Point getOffsetFrame () {
@@ -410,7 +410,7 @@ public class XMLFrame extends JFrame {
 
 	/**
 	 * Create a new KButton with the specified parameters.
-	 * 
+	 *
 	 * @param aLabel     Label for the Button
 	 * @param aAction    Action Command for the Button
 	 * @param aListener  The Action Listener Class
@@ -428,7 +428,7 @@ public class XMLFrame extends JFrame {
 
 	/**
 	 * Modify the provided KButton with the specified parameters
-	 * 
+	 *
 	 * @param aAction    Action Command for the Button
 	 * @param aListener  The Action Listener Class
 	 * @param aAlignment The Alignment

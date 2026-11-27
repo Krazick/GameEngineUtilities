@@ -75,10 +75,10 @@ public class XMLElement {
 		tChecksumXMLElement.setAttribute (AN_LABEL, aLabel);
 		tChecksumXMLElement.setAttribute (AN_CHECKSUM, tXMLElementMD5);
 //		if (aLabel != NO_LABEL) {
-//			System.out.println ("AC-Element " + aElement.getNodeName () + 
+//			System.out.println ("AC-Element " + aElement.getNodeName () +
 //					" MD5 " + tXMLElementMD5 + " Label: " + aLabel);
 //		} else {
-//			System.out.println ("AC-Element " + aElement.getNodeName () + 
+//			System.out.println ("AC-Element " + aElement.getNodeName () +
 //					" MD5 " + tXMLElementMD5);
 //		}
 		tElement = tChecksumXMLElement.getElement ();
@@ -182,6 +182,7 @@ public class XMLElement {
 			System.err.println (tException);
 			tException.printStackTrace ();
 		}
+		
 		return tXMLString;
 	}
 

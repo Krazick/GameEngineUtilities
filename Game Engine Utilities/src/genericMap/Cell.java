@@ -9,10 +9,10 @@ import geUtilities.xml.ElementName;
 public class Cell implements Cloneable {
 	public static final AttributeName AN_MAP_CELL_ID = new AttributeName ("mapCellID");
 	public static final ElementName EN_MAP_CELL = new ElementName ("MapCell");
-	
+
 	// The AN_MAP_CELL_ID and EN_MAP_CELL are maintained so that don't have to update all the Map XML Files
 	// to use the new Attribute Names, and Element Names.
-	
+
 	// The NO_MAP_CELL value is null, but lots of code use this.
 	public static final Cell NO_MAP_CELL = null;
 	public static final Cell NO_CELL = null;
@@ -23,7 +23,7 @@ public class Cell implements Cloneable {
 	public static final String NO_DIRECTION = GUI.NULL_STRING;
 	public static final Cell NO_DESTINATION = null;
 	public static final int NO_LOCATION = -1;		// This should be Location.NO_LOCATION, but it is not
-													// a Generic Class "yet". 
+													// a Generic Class "yet".
 	public static boolean mapDirection;
 	public static void setMapDirection (boolean aMapDirection) {
 		mapDirection = aMapDirection;
@@ -44,13 +44,13 @@ public class Cell implements Cloneable {
 	public Cell (int aXCenter, int aYCenter) {
 		setXY (aXCenter, aYCenter);
 	}
-	
+
 	@Override
 	public Cell clone () throws CloneNotSupportedException {
 		Cell tClone;
-		
+
 		tClone = (Cell) super.clone ();
-		
+
 		return tClone;
 	}
 
@@ -62,7 +62,7 @@ public class Cell implements Cloneable {
 	public void setSelected (boolean aSelected) {
 		selected = aSelected;
 	}
-	
+
 	public boolean isSelected () {
 		return selected;
 	}
@@ -94,14 +94,14 @@ public class Cell implements Cloneable {
 
 	public boolean sameID (Cell aCell) {
 		boolean tSameID;
-	
+
 		tSameID = false;
 		if (aCell != NO_CELL) {
 			if (id.equals (aCell.getID ())) {
 				tSameID = true;
 			}
 		}
-	
+
 		return tSameID;
 	}
 
@@ -136,13 +136,13 @@ public class Cell implements Cloneable {
 	public int oppositeSide (int aSide) {
 		int tOppositeSide;
 		int tHalfCount;
-		
+
 		tHalfCount = countOfSides/2;
 		tOppositeSide = (aSide + tHalfCount) % countOfSides;
-		
+
 		return tOppositeSide;
 	}
-	
+
 	public void setOffsetCoordinates (int aColIndex, int aRowIndex) {
 		offsetCoordinates = new OffsetCoord (aColIndex, aRowIndex);
 	}
@@ -154,16 +154,16 @@ public class Cell implements Cloneable {
 	public int getDistanceTo (Cell aCell) {
 		int tDistance;
 		OffsetCoord tOffsetCoord;
-		
+
 		tOffsetCoord = aCell.getOffsetCoordinates ();
 		tDistance = offsetCoordinates.getDistanceTo (OffsetCoord.ODD, tOffsetCoord);
-	
+
 		return tDistance;
 	}
 
 	public boolean isNeighbor (Cell tPossibleNeighbor) {
 		boolean tIsNeighbor;
-	
+
 		tIsNeighbor = false;
 		if (tPossibleNeighbor != NO_CELL) {
 			for (Cell tNeighbor : neighbors) {
@@ -172,7 +172,7 @@ public class Cell implements Cloneable {
 				}
 			}
 		}
-	
+
 		return tIsNeighbor;
 	}
 
@@ -187,13 +187,13 @@ public class Cell implements Cloneable {
 	 */
 	public Cell getNeighbor (int aSide) {
 		Cell tNeighbor;
-	
+
 		if ((aSide < 0) || (aSide >= countOfSides)) {
 			tNeighbor = NO_CELL;
 		} else {
 			tNeighbor = neighbors [aSide];
 		}
-	
+
 		return tNeighbor;
 	}
 
@@ -203,7 +203,7 @@ public class Cell implements Cloneable {
 			aNeighbor.setNeighbor (oppositeSide (aSide), this);
 		}
 	}
-	
+
 	/**
 	 * Find the side on the Neighbor Cell that connects to this Cell.
 	 *
@@ -215,27 +215,27 @@ public class Cell implements Cloneable {
 	public int getSideFromNeighbor (Cell aNeighborCell) {
 		int tSideFromNeighbor;
 		int tSideIndex;
-		
+
 		tSideFromNeighbor = NO_LOCATION;
 		for (tSideIndex = 0; tSideIndex < countOfSides; tSideIndex++) {
 			if (neighbors [tSideIndex] == aNeighborCell) {
 				tSideFromNeighbor = oppositeSide (tSideIndex);
 			}
 		}
-	
+
 		return tSideFromNeighbor;
 	}
 
 	public int getSideToNeighbor (Cell aNeighborMapCell) {
 		int tSideToNeighbor;
-	
+
 		tSideToNeighbor = NO_LOCATION;
 		for (int tSideIndex = 0; tSideIndex < countOfSides; tSideIndex++) {
 			if (neighbors [tSideIndex] == aNeighborMapCell) {
 				tSideToNeighbor = tSideIndex;
 			}
 		}
-	
+
 		return tSideToNeighbor;
 	}
 
@@ -250,7 +250,7 @@ public class Cell implements Cloneable {
 	public void printNeighbors () {
 		String tCoordinates;
 		OffsetCoord tOffsetCoord;
-		
+
 		if (offsetCoordinates == null) {
 			tCoordinates = "NONE SET";
 		} else {

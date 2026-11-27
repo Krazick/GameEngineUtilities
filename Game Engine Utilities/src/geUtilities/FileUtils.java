@@ -40,11 +40,11 @@ public class FileUtils {
 
 		return tExtension;
 	}
-	
+
 	public FileUtils (Logger aLogger) {
 		setLogger (aLogger);
 	}
-	
+
 	public void setLogger (Logger aLogger) {
 		logger = aLogger;
 	}
@@ -52,7 +52,7 @@ public class FileUtils {
 	public void setFile (File aFile) {
 		file = aFile;
 	}
-	
+
 	public void printInfo () {
 		if (file != NO_FILE) {
 			System.out.println ("File is NOT NULL");
@@ -70,18 +70,18 @@ public class FileUtils {
 			System.out.println ("Logger is NULL");
 		}
 	}
-	
+
 	public File createFile (String aPath) {
 		File tFile;
-		
+
 		tFile = new File (aPath);
-		
+
 		return tFile;
 	}
-	
+
 	public static void createDirectory (String aDirectoryName) {
 	    File tDirectory;
-	    
+
 	    tDirectory = new File (aDirectoryName);
 	    if (! tDirectory.exists ()){
 	    		tDirectory.mkdir ();
@@ -90,7 +90,7 @@ public class FileUtils {
 
 	public void outputToFile (String aReport, File aFile) {
 		setFile (aFile);
-		try {			
+		try {
 			if (setupFileWriter ()) {
 				fileWriter.write (aReport);
 			}
@@ -103,7 +103,7 @@ public class FileUtils {
 
 	public boolean setupFileWriter () {
 		boolean tGoodFileWriter;
-		
+
 		fileWriter = NO_FILE_WRITER;
 		tGoodFileWriter = false;
 		if (file != NO_FILE) {
@@ -114,36 +114,36 @@ public class FileUtils {
 				logger.error ("FileUtils problem creating FileWriter", tException);
 			}
 		}
-		
+
 		return tGoodFileWriter;
 	}
-	
+
 	public boolean fileIsSetup () {
 		boolean tFileIsSetup;
-		
+
 		tFileIsSetup = false;
 		if (file != NO_FILE) {
 			tFileIsSetup = true;
 		}
-		
+
 		return tFileIsSetup;
 	}
-	
+
 	public boolean fileWriterIsSetup () {
 		boolean tFileWriterIsSetup;
-		
+
 		tFileWriterIsSetup = false;
 		if (fileWriter != NO_FILE_WRITER) {
 			tFileWriterIsSetup = true;
 		}
-		
+
 		return tFileWriterIsSetup;
 	}
-	
+
 	public void startXMLFileOutput () {
 		outputToFile ("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
 	}
-	
+
 	public void closeFile () {
 		if (fileWriterIsSetup ()) {
 			try {
@@ -154,7 +154,7 @@ public class FileUtils {
 			}
 		}
 	}
-	
+
 	public void outputToFile (String aDataString) {
 		if (fileWriterIsSetup ()) {
 			try {
@@ -165,10 +165,10 @@ public class FileUtils {
 			}
 		}
 	}
-	
+
 	public XMLDocument loadXMLFile (File aSaveGame) {
 		XMLDocument tXMLDocument;
-		
+
 		tXMLDocument = XMLDocument.NO_XML_DOCUMENT;
 		if (aSaveGame != NO_FILE) {
 			try {
@@ -183,7 +183,7 @@ public class FileUtils {
 		} else {
 			logger.error ("No File Object for XML AutoSaved Game");
 		}
-		
+
 		return tXMLDocument;
 	}
 }

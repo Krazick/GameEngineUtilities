@@ -1,15 +1,14 @@
 package geUtilities;
 
-import java.awt.Container;
 import java.awt.Component;
+import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.Insets;
 import java.awt.LayoutManager2;
 import java.awt.Point;
-
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.ArrayList;
 
 /**
  *  The <code>OverlapLayout</code> class is a layout manager that
@@ -47,7 +46,7 @@ import java.util.ArrayList;
 public class OverlapLayout implements LayoutManager2, java.io.Serializable
 {
 	/**
-	 * 
+	 *
 	 */
 	private static final long serialVersionUID = 1L;
 	public static Boolean POP_UP = Boolean.TRUE;
@@ -68,10 +67,10 @@ public class OverlapLayout implements LayoutManager2, java.io.Serializable
 	private Insets popupInsets = new Insets (0, 0, 0, 0);
 
 	//  Track original order in which the components where added
-	private List<Component> components = new ArrayList<Component>();
+	private List<Component> components = new ArrayList<>();
 
 	//  Track a constraint added to a component
-	private HashMap<Component, Boolean> constraints = new HashMap<Component, Boolean>();
+	private HashMap<Component, Boolean> constraints = new HashMap<>();
 
 	/**
 	 *  Convenience constructor to provide for "stacking" of components. Each
@@ -121,10 +120,11 @@ public class OverlapLayout implements LayoutManager2, java.io.Serializable
 	 */
 	public int convertIndex(int index)
 	{
-		if (overlapAbove)
+		if (overlapAbove) {
 			return components.size() - index - 1;
-		else
+		} else {
 			return index;
+		}
 	}
 
 	/**
@@ -201,7 +201,7 @@ public class OverlapLayout implements LayoutManager2, java.io.Serializable
      */
     public Boolean getConstraints(Component component)
     {
-    	return (Boolean)constraints.get(component);
+    	return constraints.get(component);
     }
 
 	/**
@@ -340,8 +340,9 @@ public class OverlapLayout implements LayoutManager2, java.io.Serializable
 			}
 		}
 
-		if (visibleComponents == 0)
+		if (visibleComponents == 0) {
 			return new Dimension(0, 0);
+		}
 
 		//  Adjust size for each overlapping component
 
@@ -384,7 +385,9 @@ public class OverlapLayout implements LayoutManager2, java.io.Serializable
 	{
 		int size = components.size();
 
-		if (size == 0) return;
+		if (size == 0) {
+			return;
+		}
 
 		//  Determine the maximum size of the components
 
@@ -408,17 +411,19 @@ public class OverlapLayout implements LayoutManager2, java.io.Serializable
 
 		//  Layout right-to-left, else left-to-right
 
-		if (overlapPosition.x < 0)
+		if (overlapPosition.x < 0) {
 			location.x = parent.getWidth() - maximumSize.width - parentInsets.right - popupInsets.right;
-		else
+		} else {
 			location.x = parentInsets.left + popupInsets.left;
+		}
 
 		//  Layout bottom-to-top, else top-to-bottom
 
-		if (overlapPosition.y < 0)
+		if (overlapPosition.y < 0) {
 			location.y = parent.getHeight() - maximumSize.height - parentInsets.bottom - popupInsets.bottom;
-		else
+		} else {
 			location.y = parentInsets.top + popupInsets.top;
+		}
 
 		//  Set the size and location for each component
 

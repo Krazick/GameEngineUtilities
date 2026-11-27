@@ -16,7 +16,7 @@ public class FileGEFilter extends FileFilter {
 	@Override
 	public boolean accept (File aFile) {
 		String tExtension;
-		
+
 		if (aFile.isDirectory ()) {
 			return true;
 		}

@@ -27,14 +27,15 @@ public class GameFrameConfig {
 		String tGameName;
 		NodeList tChildren;
 		XMLNode tChildNode;
-		int tNodeCount, tNodeIndex;
+		int tNodeCount;
+		int tNodeIndex;
 		FrameInfo tFrameInfo;
 
 		tGameName = aFramesNode.getThisAttribute (AN_GAME_NAME, NO_GAME_NAME);
 		gameName = tGameName;
 		tChildren = aFramesNode.getChildNodes ();
 		tNodeCount = tChildren.getLength ();
-		frameInfoList = new ArrayList<FrameInfo> ();
+		frameInfoList = new ArrayList<> ();
 
 		try {
 			for (tNodeIndex = 0; tNodeIndex < tNodeCount; tNodeIndex++) {
