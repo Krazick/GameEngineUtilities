@@ -1,6 +1,7 @@
 package geUtilities;
 
 public interface ActionI {
+	
 	public enum StateOfAction implements ActionI {
 		NoState ("No State"),
 		New ("New"),
