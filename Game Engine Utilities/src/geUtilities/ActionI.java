@@ -9,6 +9,7 @@ public interface ActionI {
 		Pending ("Pending"),
 		Received ("Received"),
 		SentToAll ("Sent To All"),
+		Complete ("Complete"),
 		Posted ("Posted"),
 		PostedToAll ("Posted To All");
 		
@@ -23,13 +24,13 @@ public interface ActionI {
 			return enumString;
 		}
 
-		public static ActionI fromString (String aStateOfAction) {
-			ActionI tFoundStateOfAction;
+		public static ActionI.StateOfAction fromString (String aStateOfAction) {
+			ActionI.StateOfAction tFoundStateOfAction;
 
 			tFoundStateOfAction = StateOfAction.NoState;
 			for (ActionI tStateOfAction : StateOfAction.values ()) {
 				if (tStateOfAction.toString ().equalsIgnoreCase (aStateOfAction)) {
-					tFoundStateOfAction = tStateOfAction;
+					tFoundStateOfAction = (StateOfAction) tStateOfAction;
 				}
 			}
 			
