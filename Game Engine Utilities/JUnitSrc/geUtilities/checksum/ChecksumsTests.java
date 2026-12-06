@@ -120,5 +120,4 @@ class ChecksumsTests {
 		assertEquals (Checksum.NO_CHECKSUM, checksums.getLast ());
 		assertEquals (Checksum.NO_CHECKSUM, checksums.get (5));
 	}
-
 }

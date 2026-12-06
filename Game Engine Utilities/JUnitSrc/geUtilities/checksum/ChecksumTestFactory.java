@@ -57,5 +57,4 @@ public class ChecksumTestFactory {
 
 		return mChecksums;
 	}
-
 }

@@ -37,5 +37,4 @@ class ChecksumTests {
 				+ " Checksum [1] fb1ed0c56294da977e869b9e49df239a\n" + " Checksum [2] NO-CHECKSUM\n", tDetail);
 
 	}
-
 }
