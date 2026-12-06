@@ -313,10 +313,12 @@ public class XMLDocument {
 
 	public String MD5 (boolean aStripWhitespace) {
 		ChecksumCalc tChecksum;
+		String tXMLString;
 		String tMD5Sum;
 
 		tChecksum = new ChecksumCalc ("MD5");
-		tMD5Sum = tChecksum.MD5 (toXMLString (), aStripWhitespace);
+		tXMLString = toXMLString ();
+		tMD5Sum = tChecksum.MD5 (tXMLString, aStripWhitespace);
 
 		return tMD5Sum;
 	}

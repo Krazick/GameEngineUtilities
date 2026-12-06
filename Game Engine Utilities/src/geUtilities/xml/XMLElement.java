@@ -66,7 +66,6 @@ public class XMLElement {
 		XMLElement tChecksumXMLElement;
 		XMLDocument tXMLDocument;
 		Element tElement;
-//		String tHashKey;
 
 		tXMLElementMD5 = aXMLElement.MD5 ();
 		tXMLDocument = new XMLDocument (aElement.getOwnerDocument ());
@@ -74,19 +73,8 @@ public class XMLElement {
 		tChecksumXMLElement.setAttribute (AN_NODE_NAME, aElement.getNodeName ());
 		tChecksumXMLElement.setAttribute (AN_LABEL, aLabel);
 		tChecksumXMLElement.setAttribute (AN_CHECKSUM, tXMLElementMD5);
-//		if (aLabel != NO_LABEL) {
-//			System.out.println ("AC-Element " + aElement.getNodeName () +
-//					" MD5 " + tXMLElementMD5 + " Label: " + aLabel);
-//		} else {
-//			System.out.println ("AC-Element " + aElement.getNodeName () +
-//					" MD5 " + tXMLElementMD5);
-//		}
 		tElement = tChecksumXMLElement.getElement ();
 		element.appendChild (tElement);
-//		tHashKey = aElement.getNodeName () + aLabel;
-//		System.out.print ("Key " + tHashKey);
-//		System.out.println ("  Checksum " + tXMLElementMD5);
-//		tXMLDocument.putChecksum (tHashKey, tXMLElementMD5);
 	}
 
 	public void setElement (Element aElement) {
@@ -163,8 +151,9 @@ public class XMLElement {
 	}
 
 	public String toXMLString () {
-		String tXMLString = GUI.EMPTY_STRING;
+		String tXMLString;
 
+		tXMLString = GUI.EMPTY_STRING;
 		try {
 			TransformerFactory tTransformerFactory = TransformerFactory.newInstance ();
 			Transformer tTransformer = tTransformerFactory.newTransformer ();
@@ -188,12 +177,13 @@ public class XMLElement {
 
 	public String MD5 () {
 		ChecksumCalc tChecksum;
+		String tXMLString;
 		String tMD5Sum;
 
 		tChecksum = new ChecksumCalc ();
-		tMD5Sum = tChecksum.MD5 (toXMLString ());
+		tXMLString = toXMLString ();
+		tMD5Sum = tChecksum.MD5 (tXMLString);
 
 		return tMD5Sum;
 	}
-
 }

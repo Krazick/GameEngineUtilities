@@ -2,8 +2,9 @@ package checksum;
 
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-
-import geUtilities.xml.XMLDocument;
+import java.nio.charset.StandardCharsets;
+//
+//import geUtilities.xml.XMLDocument;
 
 public class ChecksumCalc {
 	public static final boolean STRIP_WHITESPACE = true;
@@ -25,9 +26,15 @@ public class ChecksumCalc {
 
 	public String stripWhitespaceFromXML (String aMessage) {
 		String tTrimmedMessage;
+		String tRegex = "[\\p{C}]";
 
 		tTrimmedMessage = aMessage.replaceAll ("\\r\\n","\n").
-				replaceAll ("[\\t\\f]*", "").replaceAll ("    ", "");
+						replaceAll ("[\\t\\f]*", "").
+						replaceAll ("    ", "").
+						replaceAll (tRegex, " ").
+						replaceAll ("> <", "><").
+						replaceAll ("  ", " ").
+						replaceAll (" $","");
 
 		return tTrimmedMessage;
 	}
@@ -41,11 +48,11 @@ public class ChecksumCalc {
 
 		return tTrimmedMessage;
 	}
-
-	public String MD5 (XMLDocument aXMLDocument) {
-		return MD5 (aXMLDocument.toXMLString (), STRIP_WHITESPACE);
-	}
-
+		
+//	public String MD5 (XMLDocument aXMLDocument) {
+//		return MD5 (aXMLDocument.toXMLString (), STRIP_WHITESPACE);
+//	}
+//
 	public String MD5 (String aMessage) {
 		return MD5 (aMessage, DONT_STRIP_WHITESPACE);
 	}
@@ -80,4 +87,52 @@ public class ChecksumCalc {
 
 	    return null;
 	}
+	
+    public String MD5Hex (String aMessage, boolean aStripWhitespace) {
+        MessageDigest tMessageDigest;
+        byte[] tDigest;
+        String tMD5Hex;
+        String tTrimmedMessage;
+        StringBuilder tHex;
+        
+        try {
+			if (aStripWhitespace) {
+				tTrimmedMessage = stripTimeStampsFromXML (aMessage);
+				tTrimmedMessage = stripWhitespaceFromXML (tTrimmedMessage);
+			} else {
+				tTrimmedMessage = aMessage;
+			}
+	
+	        tMessageDigest = MessageDigest.getInstance ("MD5");
+	        tDigest = tMessageDigest.digest (tTrimmedMessage.getBytes (StandardCharsets.UTF_8));
+	        tHex = new StringBuilder (tDigest.length * 2);
+	        for (byte tByte : tDigest) {
+	        	tHex.append (String.format ("%02x",  tByte));
+	        }
+	        tMD5Hex = tHex.toString ();
+	        
+	        return tMD5Hex;
+	    } catch (NullPointerException eNull) {
+	
+	    } catch (NoSuchAlgorithmException eNSA) {
+	
+	    }
+
+        return null;
+    }
+    
+//	public String MD5Hex (XMLDocument aXMLDocument) {
+//		String tMessage;
+//		String tMD5Hex;
+//		
+//		tMessage = aXMLDocument.toXMLString ();
+//		tMD5Hex = MD5Hex (tMessage, STRIP_WHITESPACE);
+//		
+//		return tMD5Hex;
+//	}
+//
+	public String MD5Hex (String aMessage) {
+		return MD5Hex (aMessage, DONT_STRIP_WHITESPACE);
+	}
+
 }
