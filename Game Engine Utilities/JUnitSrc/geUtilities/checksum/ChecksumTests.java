@@ -35,6 +35,5 @@ class ChecksumTests {
 		assertEquals ("ID: 2024-08-13-2010 Action Index: 1 Node Name: Game Client Name: Buster"
 				+ " Checksum [0] fb1ed0c56294da977e869b9e49df239a\n"
 				+ " Checksum [1] fb1ed0c56294da977e869b9e49df239a\n" + " Checksum [2] NO-CHECKSUM\n", tDetail);
-
 	}
 }
