@@ -33,6 +33,7 @@ class ChecksumCalcTests {
 
 		tResult = checksumCalc.stripTimeStampsFromXML (tTimestampSample);
 		assertEquals (tResult, tTimestampResult);
+		System.out.println ("ALL timestampStripTests Pass");
 	}
 	
 	@Test
@@ -64,6 +65,7 @@ class ChecksumCalcTests {
 		tResultMac = checksumCalc.stripWhitespaceFromXML (tXMLWhiteSpaceTextMac);
 		tResultWindows = checksumCalc.stripWhitespaceFromXML (tXMLWhiteSpaceTextWindows);
 		assertEquals (tResultMac, tResultWindows);
+		System.out.println ("ALL stripWhitespaceTests Pass");
 	}
 	
 	@Test
@@ -72,12 +74,22 @@ class ChecksumCalcTests {
 		String tMessage;
 		String tChecksum;
 		String tChecksumUTF8;
-		String tTrimmedMessage;
-		String tPrivateCompany1TestXML = "<Private id=\"802\" name=\"TEST-Champlain &amp; St. Lawrence\" "
+		String tTrimmedMacMessage;
+		String tTrimmedWinMessage;
+		String tPrivateCompany1TestMacXML = "<Private id=\"802\" name=\"TEST-Champlain &amp; St. Lawrence\" "
 				+ "    abbrev=\"TEST-C&amp;SL\" cost=\"40\" \n"
 				+ "    revenue=\"10\" homeCell1=\"B20\" homeLocation1=\"7\" homeLocation2=\"12\" \n"
 				+ "    note=\"A Corporation owning the C&amp;SL may lay a tile on C&amp;SL's hex even if this hex is not connected to the Corporation's Railhead. This free tile placement is in addition to the Corporation's tile placement — For this turn only the Corporation may play two tiles. The tile played on the C&amp;SL hex does not have to connect to any existing adjacent track.\"\n"
 				+ "    special=\"Free Tile Placement\">\n" 
+				+ "    <Benefits>\n"
+				+ "        <Benefit actorType=\"Share Company\" class=\"ge18xx.company.benefit.TilePlacementBenefit\" extra=\"true\" mapCell=\"B20\" cost=\"0\" passive=\"false\"/>\n"
+				+ "    </Benefits>\n" 
+				+ "    <Certificate director=\"YES\" percentage=\"100\" allowedOwners=\"IPO,Player,Share\" /> </Private>\n";
+		String tPrivateCompany1TestWinXML = "<Private id=\"802\" name=\"TEST-Champlain &amp; St. Lawrence\" "
+				+ "    abbrev=\"TEST-C&amp;SL\" cost=\"40\" \r\n"
+				+ "    revenue=\"10\" homeCell1=\"B20\" homeLocation1=\"7\" homeLocation2=\"12\" \r\n"
+				+ "    note=\"A Corporation owning the C&amp;SL may lay a tile on C&amp;SL's hex even if this hex is not connected to the Corporation's Railhead. This free tile placement is in addition to the Corporation's tile placement — For this turn only the Corporation may play two tiles. The tile played on the C&amp;SL hex does not have to connect to any existing adjacent track.\"\r\n"
+				+ "    special=\"Free Tile Placement\">\r\n" 
 				+ "    <Benefits>\n"
 				+ "        <Benefit actorType=\"Share Company\" class=\"ge18xx.company.benefit.TilePlacementBenefit\" extra=\"true\" mapCell=\"B20\" cost=\"0\" passive=\"false\"/>\n"
 				+ "    </Benefits>\n" 
@@ -101,16 +113,26 @@ class ChecksumCalcTests {
 		tChecksum = checksumCalc.MD5 (tMessage);
 		assertEquals ("bcd6504ea437f52b01416a81df4e5968", tChecksum);
 
+		// Test Trimming Mac Message
+		
+		tTrimmedMacMessage = checksumCalc.stripWhitespaceFromXML (tPrivateCompany1TestMacXML);
+		System.out.println ("Expected Mac Length " + tPrivateExpected.length () + 
+				"  Actual Length " + tTrimmedMacMessage.length ());
+		assertEquals (tPrivateExpected, tTrimmedMacMessage);
 
-		tTrimmedMessage = checksumCalc.stripWhitespaceFromXML (tPrivateCompany1TestXML);
-//		System.out.println ("Expected Length " + tPrivateExpected.length () + 
-//				"  Actual Length " + tTrimmedMessage.length ());
-		assertEquals (tPrivateExpected, tTrimmedMessage);
+		// Test Trimming Win Message
+		
+		tTrimmedWinMessage = checksumCalc.stripWhitespaceFromXML (tPrivateCompany1TestWinXML);
+		System.out.println ("Expected Win Length " + tPrivateExpected.length () + 
+				"  Actual Length " + tTrimmedMacMessage.length ());
+		assertEquals (tPrivateExpected, tTrimmedMacMessage);
 
-		tChecksum = checksumCalc.MD5 (tPrivateCompany1TestXML, ChecksumCalc.STRIP_WHITESPACE);
+		// Test MD5 Checksum Calculations
+		
+		tChecksum = checksumCalc.MD5 (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
 		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tChecksum);
 
-		tChecksumUTF8 = checksumCalc.MD5Hex (tPrivateCompany1TestXML, ChecksumCalc.STRIP_WHITESPACE);
+		tChecksumUTF8 = checksumCalc.MD5Hex (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
 		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tChecksumUTF8);
 
 		String tGameInfoMacXML = "<GameInfo gameID=\"2024-08-20-1506\" name=\"1830\">\n" + "    <VariantEffects>\n"
@@ -119,8 +141,8 @@ class ChecksumCalcTests {
 				+ "        <VariantEffect action=\"Random Player Start Order\" attributeName=\"randomizeStartOrder\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"901\" name=\"Randomize Start Order\" state=\"false\"/>\n"
 				+ "        <VariantEffect action=\"Set Diesel Train Quantity to 6 (Standard)\" class=\"ge18xx.game.variants.SetTrainCountVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"202\" name=\"Standard\" quantity=\"6\" state=\"false\" trainName=\"Diesel\"/>\n"
 				+ "    </VariantEffects>\n" + "</GameInfo>\n";
-		tTrimmedMessage = checksumCalc.stripWhitespaceFromXML (tGameInfoMacXML);
-		assertEquals (tTrimmedMessage, "<GameInfo gameID=\"2024-08-20-1506\" name=\"1830\">" + "<VariantEffects>"
+		tTrimmedMacMessage = checksumCalc.stripWhitespaceFromXML (tGameInfoMacXML);
+		assertEquals (tTrimmedMacMessage, "<GameInfo gameID=\"2024-08-20-1506\" name=\"1830\">" + "<VariantEffects>"
 				+ "<VariantEffect action=\"Allow M&amp;H Exchange at Operating Round Start\" benefitName=\"QUERY EXCHANGE\" class=\"ge18xx.game.variants.EnableBenefitVEffect\" companyID=\"1004\" defaultEffect=\"true\" hide=\"false\" id=\"501\" name=\"Query M&amp;H Exchange\" state=\"true\"/>"
 				+ "<VariantEffect action=\"Require Share Company to Operate before Sale\" attributeName=\"operateBeforeSale\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"801\" name=\"Operate Before Sale\" state=\"true\"/>"
 				+ "<VariantEffect action=\"Random Player Start Order\" attributeName=\"randomizeStartOrder\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"901\" name=\"Randomize Start Order\" state=\"false\"/>"
@@ -138,12 +160,29 @@ class ChecksumCalcTests {
 				+ "<VariantEffect action=\"Require Share Company to Operate before Sale\" attributeName=\"operateBeforeSale\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"801\" name=\"Operate Before Sale\" state=\"true\"/>\r\n"
 				+ "<VariantEffect action=\"Random Player Start Order\" attributeName=\"randomizeStartOrder\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"901\" name=\"Randomize Start Order\" state=\"false\"/>\r\n"
 				+ "<VariantEffect action=\"Set Diesel Train Quantity to 6 (Standard)\" class=\"ge18xx.game.variants.SetTrainCountVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"202\" name=\"Standard\" quantity=\"6\" state=\"false\" trainName=\"Diesel\"/>\r\n"
-				+ "</VariantEffects>\r\n" + "</GameInfo>\r\n\n";
+				+ "</VariantEffects>\r\n" + "</GameInfo>\r\n\r\n";
 		tChecksum = checksumCalc.MD5 (tGameInfoWindowsXML, ChecksumCalc.STRIP_WHITESPACE);
 		assertEquals ("6760d315c9a38058b2792cf20a419ebf", tChecksum);
 		
 		tChecksumUTF8 = checksumCalc.MD5Hex (tGameInfoWindowsXML, ChecksumCalc.STRIP_WHITESPACE);
 		assertEquals ("6760d315c9a38058b2792cf20a419ebf", tChecksumUTF8);
-
+		System.out.println ("ALL checksumTests Pass");
 	}
+	
+	public static void main (String aArgs []) throws Exception {
+		ChecksumCalcTests checksumCalcTests;
+		ChecksumCalc checksumCalc;
+		String tChecksum;
+		
+		System.out.println ("Checksum Calc Tests");
+		checksumCalc = new ChecksumCalc ("MD5");
+		tChecksum = checksumCalc.MD5 ("Calculate Checksum");
+		System.out.println ("Calculate Checksum [" + tChecksum + "]");
+		checksumCalcTests = new ChecksumCalcTests ();
+		checksumCalcTests.setUp ();
+		checksumCalcTests.timestampStripTests ();
+		checksumCalcTests.stripWhitespaceTests ();
+		checksumCalcTests.checksumTests ();
+	}
+
 }
