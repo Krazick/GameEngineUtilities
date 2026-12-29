@@ -322,4 +322,24 @@ public class XMLDocument {
 
 		return tMD5Sum;
 	}
+	
+	public String MD5Hex () {
+		String tMD5Sum;
+
+		tMD5Sum = MD5Hex (ChecksumCalc.STRIP_WHITESPACE);
+
+		return tMD5Sum;
+	}
+
+	public String MD5Hex (boolean aStripWhitespace) {
+		ChecksumCalc tChecksum;
+		String tXMLString;
+		String tMD5Sum;
+
+		tChecksum = new ChecksumCalc ("MD5");
+		tXMLString = toXMLString ();
+		tMD5Sum = tChecksum.MD5Hex (tXMLString, aStripWhitespace);
+
+		return tMD5Sum;
+	}
 }
