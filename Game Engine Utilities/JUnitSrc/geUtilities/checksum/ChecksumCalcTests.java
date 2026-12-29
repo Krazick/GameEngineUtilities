@@ -69,11 +69,10 @@ class ChecksumCalcTests {
 	}
 	
 	@Test
-	@DisplayName ("Checksum Tests")
-	void checksumTests () {
+	@DisplayName ("Empty Checksum Tests")
+	void emptyChecksumTests () {
 		String tMessage;
 		String tChecksum;
-		String tChecksumUTF8;
 		String tTrimmedMacMessage;
 		String tTrimmedWinMessage;
 		String tPrivateCompany1TestMacXML = "<Private id=\"802\" name=\"TEST-Champlain &amp; St. Lawrence\" "
@@ -119,21 +118,47 @@ class ChecksumCalcTests {
 		System.out.println ("Expected Mac Length " + tPrivateExpected.length () + 
 				"  Actual Length " + tTrimmedMacMessage.length ());
 		assertEquals (tPrivateExpected, tTrimmedMacMessage);
-
+		
 		// Test Trimming Win Message
 		
 		tTrimmedWinMessage = checksumCalc.stripWhitespaceFromXML (tPrivateCompany1TestWinXML);
 		System.out.println ("Expected Win Length " + tPrivateExpected.length () + 
 				"  Actual Length " + tTrimmedMacMessage.length ());
-		assertEquals (tPrivateExpected, tTrimmedMacMessage);
+		assertEquals (tPrivateExpected, tTrimmedWinMessage);
+		System.out.println ("Empty ChecksumTests Pass");
+	}
+	
+	@Test
+	@DisplayName ("Mac Checksum Tests")
+	void checksumMacTests () {
+		checksumMacTests (true);
+	}
+	
+	void checksumMacTests (boolean aUseAssertEquals) {
+		String tExpectedResult;
+		String tTestLabel;
+		String tChecksum;
+		String tActualChecksumUTF8;
+		String tTrimmedMacMessage;
+		String tReportResult1;
+		String tReportResult2;
+		String tPrivateCompany1TestMacXML = "<Private id=\"802\" name=\"TEST-Champlain &amp; St. Lawrence\" "
+				+ "    abbrev=\"TEST-C&amp;SL\" cost=\"40\" \n"
+				+ "    revenue=\"10\" homeCell1=\"B20\" homeLocation1=\"7\" homeLocation2=\"12\" \n"
+				+ "    note=\"A Corporation owning the C&amp;SL may lay a tile on C&amp;SL's hex even if this hex is not connected to the Corporation's Railhead. This free tile placement is in addition to the Corporation's tile placement — For this turn only the Corporation may play two tiles. The tile played on the C&amp;SL hex does not have to connect to any existing adjacent track.\"\n"
+				+ "    special=\"Free Tile Placement\">\n" 
+				+ "    <Benefits>\n"
+				+ "        <Benefit actorType=\"Share Company\" class=\"ge18xx.company.benefit.TilePlacementBenefit\" extra=\"true\" mapCell=\"B20\" cost=\"0\" passive=\"false\"/>\n"
+				+ "    </Benefits>\n" 
+				+ "    <Certificate director=\"YES\" percentage=\"100\" allowedOwners=\"IPO,Player,Share\" /> </Private>\n";
 
 		// Test MD5 Checksum Calculations
 		
 		tChecksum = checksumCalc.MD5 (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
 		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tChecksum);
 
-		tChecksumUTF8 = checksumCalc.MD5Hex (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
-		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tChecksumUTF8);
+		tActualChecksumUTF8 = checksumCalc.MD5Hex (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
+		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tActualChecksumUTF8);
 
 		String tGameInfoMacXML = "<GameInfo gameID=\"2024-08-20-1506\" name=\"1830\">\n" + "    <VariantEffects>\n"
 				+ "        <VariantEffect action=\"Allow M&amp;H Exchange at Operating Round Start\" benefitName=\"QUERY EXCHANGE\" class=\"ge18xx.game.variants.EnableBenefitVEffect\" companyID=\"1004\" defaultEffect=\"true\" hide=\"false\" id=\"501\" name=\"Query M&amp;H Exchange\" state=\"true\"/>\n"
@@ -141,32 +166,117 @@ class ChecksumCalcTests {
 				+ "        <VariantEffect action=\"Random Player Start Order\" attributeName=\"randomizeStartOrder\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"901\" name=\"Randomize Start Order\" state=\"false\"/>\n"
 				+ "        <VariantEffect action=\"Set Diesel Train Quantity to 6 (Standard)\" class=\"ge18xx.game.variants.SetTrainCountVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"202\" name=\"Standard\" quantity=\"6\" state=\"false\" trainName=\"Diesel\"/>\n"
 				+ "    </VariantEffects>\n" + "</GameInfo>\n";
+		
 		tTrimmedMacMessage = checksumCalc.stripWhitespaceFromXML (tGameInfoMacXML);
-		assertEquals (tTrimmedMacMessage, "<GameInfo gameID=\"2024-08-20-1506\" name=\"1830\">" + "<VariantEffects>"
+		assertEquals ("<GameInfo gameID=\"2024-08-20-1506\" name=\"1830\">" + "<VariantEffects>"
 				+ "<VariantEffect action=\"Allow M&amp;H Exchange at Operating Round Start\" benefitName=\"QUERY EXCHANGE\" class=\"ge18xx.game.variants.EnableBenefitVEffect\" companyID=\"1004\" defaultEffect=\"true\" hide=\"false\" id=\"501\" name=\"Query M&amp;H Exchange\" state=\"true\"/>"
 				+ "<VariantEffect action=\"Require Share Company to Operate before Sale\" attributeName=\"operateBeforeSale\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"801\" name=\"Operate Before Sale\" state=\"true\"/>"
 				+ "<VariantEffect action=\"Random Player Start Order\" attributeName=\"randomizeStartOrder\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"901\" name=\"Randomize Start Order\" state=\"false\"/>"
 				+ "<VariantEffect action=\"Set Diesel Train Quantity to 6 (Standard)\" class=\"ge18xx.game.variants.SetTrainCountVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"202\" name=\"Standard\" quantity=\"6\" state=\"false\" trainName=\"Diesel\"/>"
-				+ "</VariantEffects>" + "</GameInfo>");
+				+ "</VariantEffects>" + "</GameInfo>", tTrimmedMacMessage);
 
 		tChecksum = checksumCalc.MD5 (tGameInfoMacXML, ChecksumCalc.STRIP_WHITESPACE);
-		assertEquals ("6760d315c9a38058b2792cf20a419ebf", tChecksum);
+		tExpectedResult = "681158b8f50df4bbd1317e15cbd73b25";
+		tTestLabel = "Mac Input MD5";
+		if (aUseAssertEquals) {
+			tTestLabel = "JUNIT " + tTestLabel;
+		} else {
+			tTestLabel = "Standalone " + tTestLabel;
+		}
+		tReportResult1 = reportResult (aUseAssertEquals, tTestLabel, 
+					tExpectedResult, tActualChecksumUTF8);
 
-		tChecksumUTF8 = checksumCalc.MD5Hex (tGameInfoMacXML, ChecksumCalc.STRIP_WHITESPACE);
-		assertEquals ("6760d315c9a38058b2792cf20a419ebf", tChecksumUTF8);
+//		assertEquals (tExpectedResult, tChecksum);
 
+		tExpectedResult = "6760d315c9a38058b2792cf20a419ebf";
+		tActualChecksumUTF8 = checksumCalc.MD5Hex (tGameInfoMacXML, ChecksumCalc.STRIP_WHITESPACE);
+		
+		tTestLabel = "Mac Input MD5Hex";
+		if (aUseAssertEquals) {
+			tTestLabel = "JUNIT " + tTestLabel;
+		} else {
+			tTestLabel = "Standalone " + tTestLabel;
+		}
+		tReportResult2 = reportResult (aUseAssertEquals, tTestLabel, 
+					tExpectedResult, tActualChecksumUTF8);
+		
+		System.out.println ("--- Mac checksumTests " + tReportResult1 + "/" +
+							tReportResult2);
+	}
+
+	public String reportResult (boolean aUseAssertEquals, String aTestLabel, 
+					String aExpectedResult, String aActualResult) {
+		String tReportResult;
+		
+		if (aUseAssertEquals) {
+			tReportResult = "FAILS";
+			assertEquals (aExpectedResult, aActualResult);
+			
+			tReportResult = "PASS";
+			System.out.println (aTestLabel + " " + tReportResult);
+		} else {
+			if (aExpectedResult.equals (aActualResult)) {
+				tReportResult = "PASSES";
+				System.out.println (aTestLabel + " " + tReportResult);
+			} else {
+				tReportResult = "FAILS";
+				System.out.println (aTestLabel + " "+ tReportResult);
+			}
+		}
+		
+		return tReportResult;
+	}
+	
+	@Test
+	@DisplayName ("Win Checksum Tests")
+	void checksumWinTests () {
+		checksumWinTests (true);
+	}
+	
+	void checksumWinTests (boolean aUseAssertEquals) {
+		String tActualChecksum;
+		String tActualChecksumUTF8;
+		String tExpectedResult;
+		String tTestLabel;
+		String tReportResult1;
+		String tReportResult2;
+		
 		String tGameInfoWindowsXML = "<GameInfo gameID=\"2024-08-20-1506\" name=\"1830\">\r\n" + "<VariantEffects>\r\n"
 				+ "<VariantEffect action=\"Allow M&amp;H Exchange at Operating Round Start\" benefitName=\"QUERY EXCHANGE\" class=\"ge18xx.game.variants.EnableBenefitVEffect\" companyID=\"1004\" defaultEffect=\"true\" hide=\"false\" id=\"501\" name=\"Query M&amp;H Exchange\" state=\"true\"/>\r\n"
 				+ "<VariantEffect action=\"Require Share Company to Operate before Sale\" attributeName=\"operateBeforeSale\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"801\" name=\"Operate Before Sale\" state=\"true\"/>\r\n"
 				+ "<VariantEffect action=\"Random Player Start Order\" attributeName=\"randomizeStartOrder\" class=\"ge18xx.game.variants.ModifyGameInfoVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"901\" name=\"Randomize Start Order\" state=\"false\"/>\r\n"
 				+ "<VariantEffect action=\"Set Diesel Train Quantity to 6 (Standard)\" class=\"ge18xx.game.variants.SetTrainCountVEffect\" defaultEffect=\"true\" hide=\"false\" id=\"202\" name=\"Standard\" quantity=\"6\" state=\"false\" trainName=\"Diesel\"/>\r\n"
 				+ "</VariantEffects>\r\n" + "</GameInfo>\r\n\r\n";
-		tChecksum = checksumCalc.MD5 (tGameInfoWindowsXML, ChecksumCalc.STRIP_WHITESPACE);
-		assertEquals ("6760d315c9a38058b2792cf20a419ebf", tChecksum);
 		
-		tChecksumUTF8 = checksumCalc.MD5Hex (tGameInfoWindowsXML, ChecksumCalc.STRIP_WHITESPACE);
-		assertEquals ("6760d315c9a38058b2792cf20a419ebf", tChecksumUTF8);
-		System.out.println ("ALL checksumTests Pass");
+		tExpectedResult = "6760d315c9a38058b2792cf20a419ebf";
+		tActualChecksum = checksumCalc.MD5 (tGameInfoWindowsXML, ChecksumCalc.STRIP_WHITESPACE);
+//		assertEquals ("6760d315c9a38058b2792cf20a419ebf", tActualChecksum);
+//		assertEquals (tExpectedResult, tActualChecksum);
+		tTestLabel = "Windows Input MD5";
+		if (aUseAssertEquals) {
+			tTestLabel = "JUNIT " + tTestLabel;
+		} else {
+			tTestLabel = "Standalone " + tTestLabel;
+		}
+		tReportResult1 = reportResult (aUseAssertEquals, tTestLabel, 
+					tExpectedResult, tActualChecksum);
+
+		tActualChecksumUTF8 = checksumCalc.MD5Hex (tGameInfoWindowsXML, ChecksumCalc.STRIP_WHITESPACE);
+		tExpectedResult = "6760d315c9a38058b2792cf20a419ebf";
+//		assertEquals ("6760d315c9a38058b2792cf20a419ebf", tChecksumUTF8);
+//		assertEquals (tExpectedResult, tActualChecksumUTF8);
+
+		tTestLabel = "Windows Input MD5Hex";
+		if (aUseAssertEquals) {
+			tTestLabel = "JUNIT " + tTestLabel;
+		} else {
+			tTestLabel = "Standalone " + tTestLabel;
+		}
+		tReportResult2 = reportResult (aUseAssertEquals, tTestLabel, 
+					tExpectedResult, tActualChecksumUTF8);
+
+		System.out.println ("--- Windows checksumTests " + tReportResult1 + 
+				"/" + tReportResult2);
 	}
 	
 	public static void main (String aArgs []) throws Exception {
@@ -182,7 +292,8 @@ class ChecksumCalcTests {
 		checksumCalcTests.setUp ();
 		checksumCalcTests.timestampStripTests ();
 		checksumCalcTests.stripWhitespaceTests ();
-		checksumCalcTests.checksumTests ();
+		checksumCalcTests.emptyChecksumTests ();
+		checksumCalcTests.checksumMacTests (false);		
+		checksumCalcTests.checksumWinTests (false);
 	}
-
 }

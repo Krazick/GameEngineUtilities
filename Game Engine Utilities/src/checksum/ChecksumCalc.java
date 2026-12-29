@@ -48,11 +48,7 @@ public class ChecksumCalc {
 
 		return tTrimmedMessage;
 	}
-		
-//	public String MD5 (XMLDocument aXMLDocument) {
-//		return MD5 (aXMLDocument.toXMLString (), STRIP_WHITESPACE);
-//	}
-//
+
 	public String MD5 (String aMessage) {
 		return MD5 (aMessage, DONT_STRIP_WHITESPACE);
 	}
@@ -88,6 +84,10 @@ public class ChecksumCalc {
 	    return null;
 	}
 	
+	public String MD5Hex (String aMessage) {
+		return MD5Hex (aMessage, DONT_STRIP_WHITESPACE);
+	}
+
     public String MD5Hex (String aMessage, boolean aStripWhitespace) {
         MessageDigest tMessageDigest;
         byte[] tDigest;
@@ -103,7 +103,7 @@ public class ChecksumCalc {
 				tTrimmedMessage = aMessage;
 			}
 	
-	        tMessageDigest = MessageDigest.getInstance ("MD5");
+	        tMessageDigest = MessageDigest.getInstance (algorithm);
 	        tDigest = tMessageDigest.digest (tTrimmedMessage.getBytes (StandardCharsets.UTF_8));
 	        tHex = new StringBuilder (tDigest.length * 2);
 	        for (byte tByte : tDigest) {
@@ -120,19 +120,4 @@ public class ChecksumCalc {
 
         return null;
     }
-    
-//	public String MD5Hex (XMLDocument aXMLDocument) {
-//		String tMessage;
-//		String tMD5Hex;
-//		
-//		tMessage = aXMLDocument.toXMLString ();
-//		tMD5Hex = MD5Hex (tMessage, STRIP_WHITESPACE);
-//		
-//		return tMD5Hex;
-//	}
-//
-	public String MD5Hex (String aMessage) {
-		return MD5Hex (aMessage, DONT_STRIP_WHITESPACE);
-	}
-
 }
