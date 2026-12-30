@@ -121,6 +121,15 @@ public class XMLFrame extends JFrame {
 		}
 	}
 
+	public JScrollPane buildAScrollPane (JComponent aImage) {
+		JScrollPane tScrollPane;
+		
+		tScrollPane = new JScrollPane ();
+		tScrollPane.setViewportView (aImage);
+		
+		return tScrollPane;
+	}
+
 	public JSlider buildScaleSlider (int aSliderOrientation, ChangeListener aSliderListener) {
 		JSlider tScaleSlider;
 
