@@ -2,6 +2,9 @@ package geUtilities.checksum;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -283,8 +286,19 @@ class ChecksumCalcTests {
 		ChecksumCalcTests checksumCalcTests;
 		ChecksumCalc checksumCalc;
 		String tChecksum;
+		LocalDateTime tLocalDateTime;
+		DateTimeFormatter tFormatter;
+		String tFormattedDateTime;
+		 
+		tLocalDateTime = LocalDateTime.now ();
 		
-		System.out.println ("Checksum Calc Tests");
+		tFormatter = DateTimeFormatter.ofPattern ("yyyy-MM-dd HH:mm:ss");
+
+        // Format and print
+		tFormattedDateTime = tLocalDateTime.format(tFormatter);
+
+		System.out.println ("Checksum Calc Tests - Version 0.3");
+		System.out.println ("Executed on " + tFormattedDateTime);
 		checksumCalc = new ChecksumCalc ("MD5");
 		tChecksum = checksumCalc.MD5 ("Calculate Checksum");
 		System.out.println ("Calculate Checksum [" + tChecksum + "]");
