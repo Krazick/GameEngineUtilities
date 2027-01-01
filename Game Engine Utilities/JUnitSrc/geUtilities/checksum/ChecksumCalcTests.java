@@ -156,12 +156,35 @@ class ChecksumCalcTests {
 				+ "    <Certificate director=\"YES\" percentage=\"100\" allowedOwners=\"IPO,Player,Share\" /> </Private>\n";
 
 		// Test MD5 Checksum Calculations
-		
+		tExpectedResult = "681158b8f50df4bbd1317e15cbd73b25";
+		tTestLabel = "Private Company MD5";
+		if (aUseAssertEquals) {
+			tTestLabel = "JUNIT " + tTestLabel;
+		} else {
+			tTestLabel = "Standalone " + tTestLabel;
+		}
 		tChecksum = checksumCalc.MD5 (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
-		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tChecksum);
-
+		tReportResult1 = reportResult (aUseAssertEquals, tTestLabel, 
+				tExpectedResult, tChecksum);
+		
+		
+		tExpectedResult = "681158b8f50df4bbd1317e15cbd73b25";
+		tTestLabel = "Private Company MD5Hex";
+		if (aUseAssertEquals) {
+			tTestLabel = "JUNIT " + tTestLabel;
+		} else {
+			tTestLabel = "Standalone " + tTestLabel;
+		}
 		tActualChecksumUTF8 = checksumCalc.MD5Hex (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
-		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tActualChecksumUTF8);
+
+		tReportResult1 = reportResult (aUseAssertEquals, tTestLabel, 
+					tExpectedResult, tActualChecksumUTF8);
+
+//		tChecksum = checksumCalc.MD5 (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
+//		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tChecksum);
+//
+//		tActualChecksumUTF8 = checksumCalc.MD5Hex (tPrivateCompany1TestMacXML, ChecksumCalc.STRIP_WHITESPACE);
+//		assertEquals ("681158b8f50df4bbd1317e15cbd73b25", tActualChecksumUTF8);
 
 		String tGameInfoMacXML = "<GameInfo gameID=\"2024-08-20-1506\" name=\"1830\">\n" + "    <VariantEffects>\n"
 				+ "        <VariantEffect action=\"Allow M&amp;H Exchange at Operating Round Start\" benefitName=\"QUERY EXCHANGE\" class=\"ge18xx.game.variants.EnableBenefitVEffect\" companyID=\"1004\" defaultEffect=\"true\" hide=\"false\" id=\"501\" name=\"Query M&amp;H Exchange\" state=\"true\"/>\n"
@@ -297,7 +320,7 @@ class ChecksumCalcTests {
         // Format and print
 		tFormattedDateTime = tLocalDateTime.format(tFormatter);
 
-		System.out.println ("Checksum Calc Tests - Version 0.3");
+		System.out.println ("Checksum Calc Tests - Version 0.4");
 		System.out.println ("Executed on " + tFormattedDateTime);
 		checksumCalc = new ChecksumCalc ("MD5");
 		tChecksum = checksumCalc.MD5 ("Calculate Checksum");
